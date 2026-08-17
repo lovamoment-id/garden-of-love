@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8F0">
+<title>Kebun Cinta Kita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   KEBUN CINTA - Lovamoment.id
+   Single file. No frameworks. No localStorage. No template literals.
+   Asset: image1.jpg, image2.jpg, image3.jpg (fallback .JPG / .webp / .HEIC)
+   Audio: sound effect sintetis via Web Audio API. Tidak ada file mp3.
+   ============================================================ */
+
+:root{
+  /* Brand */
+  --rose-light:#E8B4B8;
+  --rose-mid:#C97B84;
+  --rose-deep:#B24C63;
+  --gold:#D4AF37;
+  --gold-light:#E6C670;
+  --cream:#FFF8F0;
+  --cream-warm:#FDEFE2;
+
+  /* Kebun */
+  --soil:#8A6248;
+  --soil-light:#A87C5C;
+  --leaf:#7FA07C;
+  --leaf-deep:#5F8262;
+  --grass:#9CBF95;
+
+  --ink:#4A3438;
+  --ink-soft:#7B6167;
+
+  --shadow-soft:0 6px 20px rgba(120,80,80,.12);
+  --shadow-lift:0 14px 40px rgba(120,80,80,.20);
+
+  --radius:22px;
+  --tap:52px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;}
+body{
+  font-family:'Quicksand',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  overflow:hidden;
+  overscroll-behavior:none;
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  width:100%;
+  height:100%;
+}
+.hidden{display:none !important;}
+
+button{
+  font-family:inherit;
+  border:none;
+  background:none;
+  cursor:pointer;
+  color:inherit;
+}
+button:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+
+.page{
+  position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.page.hidden{display:none !important;}
+
+/* ============================================================
+   1. LANDING
+   ============================================================ */
+#page-landing{
+  background:
+    radial-gradient(120% 80% at 50% 0%, #FFFDF9 0%, var(--cream) 42%, var(--cream-warm) 100%);
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:32px 26px calc(38px + env(safe-area-inset-bottom));
+}
+
+.land-frame{
+  position:relative;
+  z-index:3;
+  max-width:420px;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:riseIn 1.1s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:none;}}
+
+.land-kicker{
+  font-size:12px;
+  letter-spacing:.30em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--rose-mid);
+  margin:0 0 14px;
+}
+.land-title{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:600;
+  font-size:clamp(38px,12vw,54px);
+  line-height:1.04;
+  margin:0;
+  color:var(--rose-deep);
+}
+.land-name{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-size:clamp(21px,6.4vw,27px);
+  color:var(--ink-soft);
+  margin:10px 0 0;
+}
+.land-rule{
+  width:64px;height:2px;
+  margin:22px 0 20px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.land-sub{
+  font-size:15px;
+  line-height:1.72;
+  color:var(--ink-soft);
+  margin:0 0 34px;
+  max-width:330px;
+}
+
+/* Benih ilustrasi di landing */
+.land-seedwrap{
+  width:132px;height:132px;
+  margin-bottom:26px;
+  position:relative;
+}
+.land-seedwrap svg{width:100%;height:100%;display:block;}
+.seed-pulse{
+  position:absolute;
+  top:16px;left:16px;right:16px;bottom:16px;
+  border-radius:50%;
+  border:1.5px solid rgba(212,175,55,.42);
+  animation:seedPulse 3.2s ease-out infinite;
+}
+.seed-pulse.d2{animation-delay:1.6s;}
+@keyframes seedPulse{
+  0%{transform:scale(.55);opacity:0;}
+  22%{opacity:.85;}
+  100%{transform:scale(1.5);opacity:0;}
+}
+
+.btn-primary{
+  min-height:var(--tap);
+  padding:0 40px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--rose-mid),var(--rose-deep));
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.03em;
+  box-shadow:var(--shadow-lift);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.btn-primary:active{transform:scale(.955);}
+
+.land-hint{
+  margin-top:18px;
+  font-size:12.5px;
+  color:var(--ink-soft);
+  opacity:.72;
+  letter-spacing:.05em;
+}
+.land-brand{
+  position:absolute;
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  left:0;right:0;
+  font-size:10.5px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--rose-light);
+  z-index:3;
+}
+
+/* Serbuk cahaya ambien landing */
+.motes{position:absolute;top:0;left:0;right:0;bottom:0;z-index:1;pointer-events:none;overflow:hidden;}
+.mote{
+  position:absolute;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--gold-light);
+  opacity:0;
+  animation:moteFloat linear infinite;
+}
+@keyframes moteFloat{
+  0%{transform:translateY(20px) scale(.5);opacity:0;}
+  15%{opacity:.55;}
+  85%{opacity:.35;}
+  100%{transform:translateY(-115vh) scale(1);opacity:0;}
+}
+
+/* ============================================================
+   2. KEBUN
+   ============================================================ */
+#page-garden{
+  background:linear-gradient(180deg,#FFFDF9 0%,#FFF6EC 46%,#FDE9DC 100%);
+  transition:background 2.4s ease;
+}
+#page-garden.mood-1{background:linear-gradient(180deg,#FFFBF3 0%,#FFF0E2 46%,#FBDFD3 100%);}
+#page-garden.mood-2{background:linear-gradient(180deg,#FFF7EC 0%,#FFE9D8 46%,#F8D3CB 100%);}
+#page-garden.mood-3{background:linear-gradient(180deg,#FFF2E0 0%,#FFE2CC 44%,#F3C4C1 100%);}
+
+/* Kanvas latar kebun */
+#scene{
+  position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  width:100%;height:100%;
+  display:block;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* Matahari */
+.sun{
+  position:absolute;
+  top:8%;right:-30px;
+  width:130px;height:130px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(230,198,112,.55) 0%,rgba(230,198,112,.16) 48%,transparent 70%);
+  transition:transform 2.4s cubic-bezier(.2,.8,.3,1),opacity 2.4s ease;
+  pointer-events:none;
+  z-index:1;
+}
+.mood-1 .sun{transform:translate(-16px,-14px) scale(1.1);}
+.mood-2 .sun{transform:translate(-30px,-26px) scale(1.22);}
+.mood-3 .sun{transform:translate(-44px,-36px) scale(1.36);}
+
+/* Awan */
+.cloud{
+  position:absolute;
+  z-index:1;
+  pointer-events:none;
+  opacity:.72;
+  color:#fff;
+}
+.cloud svg{display:block;filter:drop-shadow(0 4px 10px rgba(180,140,140,.10));}
+.cloud.c1{top:11%;left:-90px;animation:drift 68s linear infinite;}
+.cloud.c2{top:21%;left:-140px;transform:scale(.7);animation:drift 92s linear infinite 12s;opacity:.5;}
+@keyframes drift{from{transform:translateX(0);}to{transform:translateX(calc(100vw + 200px));}}
+.cloud.c2{animation-name:drift2;}
+@keyframes drift2{from{transform:translateX(0) scale(.7);}to{transform:translateX(calc(100vw + 260px)) scale(.7);}}
+
+/* Header kebun */
+.garden-top{
+  position:relative;
+  z-index:4;
+  padding:calc(14px + env(safe-area-inset-top)) 18px 6px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.sign{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:9px 16px 10px;
+  border-radius:14px;
+  background:linear-gradient(160deg,#C79A72,#A87C5C);
+  box-shadow:0 5px 0 rgba(120,84,60,.35),var(--shadow-soft);
+  color:#FFF6EA;
+  position:relative;
+}
+.sign::after{
+  content:'';
+  position:absolute;
+  top:5px;left:5px;right:5px;bottom:5px;
+  border-radius:9px;
+  border:1px dashed rgba(255,246,234,.42);
+  pointer-events:none;
+}
+.sign-label{
+  font-size:9px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  opacity:.8;
+  font-weight:600;
+}
+.sign-names{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:19px;
+  font-weight:600;
+  letter-spacing:.02em;
+  margin-top:1px;
+}
+.top-right{display:flex;flex-direction:column;align-items:flex-end;gap:9px;}
+.progress-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(6px);
+  box-shadow:var(--shadow-soft);
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--rose-deep);
+  letter-spacing:.02em;
+}
+.progress-dots{display:flex;gap:4px;}
+.pdot{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:rgba(178,76,99,.22);
+  transition:background .5s ease,transform .5s ease;
+}
+.pdot.on{background:var(--rose-deep);transform:scale(1.22);}
+
+.icon-btn{
+  width:var(--tap);height:var(--tap);
+  border-radius:50%;
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(6px);
+  box-shadow:var(--shadow-soft);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .18s ease;
+}
+.icon-btn:active{transform:scale(.9);}
+.icon-btn svg{width:23px;height:23px;stroke:var(--rose-deep);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+
+/* Judul kecil */
+.garden-lead{
+  position:relative;z-index:3;
+  text-align:center;
+  padding:6px 26px 0;
+}
+.garden-lead h2{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:26px;
+  font-weight:600;
+  color:var(--rose-deep);
+  margin:0;
+  letter-spacing:.01em;
+}
+
+/* Area petak */
+.plots-scroll{
+  position:relative;z-index:3;
+  flex:1;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:0 10px;
+  min-height:0;
+}
+.plots{
+  display:flex;
+  gap:8px;
+  width:100%;
+  max-width:520px;
+  align-items:flex-end;
+  justify-content:center;
+}
+.plot{
+  flex:1 1 0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  padding:6px 3px 10px;
+  border-radius:18px;
+  background:transparent;
+  transition:transform .22s ease;
+  position:relative;
+}
+.plot:active{transform:translateY(2px) scale(.985);}
+.plot.is-done{cursor:default;}
+
+.plant-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:100/150;
+  max-height:34vh;
+}
+.plant-stage svg{
+  position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  width:100%;height:100%;
+  display:block;
+  overflow:visible;
+}
+
+/* Bagian tanaman */
+.p-plant{transform-box:fill-box;transform-origin:50% 100%;}
+.stage-2 .p-plant,.stage-3 .p-plant,.stage-4 .p-plant{animation:sway 5.2s ease-in-out infinite;}
+@keyframes sway{
+  0%,100%{transform:rotate(-1.6deg);}
+  50%{transform:rotate(1.6deg);}
+}
+
+.p-seed{
+  transform-box:fill-box;transform-origin:50% 100%;
+  opacity:0;transform:scale(.2) translateY(-30px);
+  transition:opacity .35s ease,transform .55s cubic-bezier(.3,1.5,.5,1);
+}
+.stage-1 .p-seed{opacity:1;transform:none;}
+
+.p-stem{
+  transform-box:fill-box;transform-origin:50% 100%;
+  opacity:0;transform:scaleY(0);
+  transition:transform 1.05s cubic-bezier(.2,.85,.3,1),opacity .45s ease;
+}
+.stage-2 .p-stem{opacity:1;transform:scaleY(.42);}
+.stage-3 .p-stem{opacity:1;transform:scaleY(.76);}
+.stage-4 .p-stem{opacity:1;transform:scaleY(1);}
+
+.p-crown{
+  transform-box:fill-box;transform-origin:50% 100%;
+  opacity:0;transform:translateY(64px) scale(.15);
+  transition:transform 1.05s cubic-bezier(.2,.85,.3,1),opacity .5s ease;
+}
+.stage-2 .p-crown{opacity:1;transform:translateY(46px) scale(.5);}
+.stage-3 .p-crown{opacity:1;transform:translateY(18px) scale(.84);}
+.stage-4 .p-crown{opacity:1;transform:translateY(0) scale(1);}
+
+.p-bud{opacity:0;transition:opacity .45s ease;}
+.stage-3 .p-bud{opacity:1;}
+
+.p-flower{opacity:0;transition:opacity .4s ease;}
+.stage-4 .p-flower{opacity:1;}
+
+/* Kelopak.
+   Rotasi diletakkan pada grup pembungkus, bukan pada kelopak itu sendiri,
+   karena transform CSS akan menimpa atribut transform milik SVG. */
+.p-petal{
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  fill:var(--petal);
+  opacity:0;
+}
+.p-petal.back{fill:var(--petal-deep);}
+.p-petal.inner{fill:var(--petal);filter:brightness(1.16) saturate(.88);}
+.stage-4 .p-petal{animation:petalUnfurl .82s cubic-bezier(.22,1.35,.36,1) forwards;}
+@keyframes petalUnfurl{
+  0%{opacity:0;transform:scale(.10) rotate(-8deg);}
+  55%{opacity:1;transform:scale(1.10) rotate(2deg);}
+  100%{opacity:1;transform:scale(1) rotate(0deg);}
+}
+
+/* Urat dan kilau kelopak ikut muncul bersama kelopaknya */
+.p-vein,.p-sheen{opacity:0;}
+.stage-4 .p-vein{animation:veinFade .5s ease forwards;}
+.stage-4 .p-sheen{animation:sheenFade .6s ease forwards;}
+@keyframes veinFade{to{opacity:.20;}}
+@keyframes sheenFade{to{opacity:.32;}}
+
+/* Benang sari */
+.p-stamen{
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  opacity:0;
+}
+.stage-4 .p-stamen{animation:stamenPop .46s cubic-bezier(.2,1.6,.4,1) forwards;}
+@keyframes stamenPop{
+  from{opacity:0;transform:scale(.2);}
+  to{opacity:1;transform:scale(1);}
+}
+
+/* Kelopak hijau di bawah kuntum */
+.p-calyx{opacity:0;transition:opacity .5s ease;}
+.stage-3 .p-calyx,.stage-4 .p-calyx{opacity:1;}
+
+.p-core{
+  transform-box:fill-box;transform-origin:50% 50%;
+  opacity:0;
+}
+.stage-4 .p-core{animation:corePop .5s .42s cubic-bezier(.2,1.6,.4,1) forwards;}
+@keyframes corePop{from{opacity:0;transform:scale(0);}to{opacity:1;transform:scale(1);}}
+
+/* Kilau siap dibuka */
+.p-glow{
+  opacity:0;
+  transform-box:fill-box;transform-origin:50% 50%;
+}
+.plot.stage-4:not(.is-opened) .p-glow{animation:glowRing 2.3s ease-out infinite;}
+@keyframes glowRing{
+  0%{opacity:.0;transform:scale(.65);}
+  30%{opacity:.55;}
+  100%{opacity:0;transform:scale(1.5);}
+}
+
+/* Meter air */
+.water-meter{display:flex;gap:5px;height:9px;align-items:center;}
+.wdrop{
+  width:9px;height:11px;
+  background:rgba(140,170,190,.24);
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  transform:rotate(180deg);
+  transition:background .35s ease,transform .35s ease;
+}
+.wdrop.on{background:#7FB3CC;transform:rotate(180deg) scale(1.18);}
+.water-meter.done .wdrop{background:var(--gold);}
+
+.plot-label{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--rose-deep);
+  text-align:center;
+  line-height:1.3;
+  min-height:28px;
+  padding:0 2px;
+}
+.plot-label span{
+  display:block;
+  font-weight:500;
+  font-size:10px;
+  color:var(--ink-soft);
+  opacity:.85;
+  margin-top:2px;
+}
+
+/* Denyut petunjuk pada petak yang bisa disentuh */
+.plot.nudge .plant-stage::after{
+  content:'';
+  position:absolute;
+  left:50%;bottom:6%;
+  width:54px;height:54px;
+  margin-left:-27px;
+  border-radius:50%;
+  border:2px solid rgba(178,76,99,.35);
+  animation:nudgeRing 2.1s ease-out infinite;
+  pointer-events:none;
+}
+@keyframes nudgeRing{
+  0%{transform:scale(.6);opacity:0;}
+  25%{opacity:.9;}
+  100%{transform:scale(1.35);opacity:0;}
+}
+
+/* Tanah */
+.ground{
+  position:relative;z-index:2;
+  height:74px;
+  flex:none;
+  background:
+    linear-gradient(180deg,var(--grass) 0%,var(--grass) 13px,var(--soil-light) 13px,var(--soil) 100%);
+}
+.ground::before{
+  content:'';
+  position:absolute;
+  top:-9px;left:0;right:0;
+  height:14px;
+  background:radial-gradient(circle at 12px 12px,var(--grass) 6px,transparent 6.5px) repeat-x;
+  background-size:24px 14px;
+}
+.ground-note{
+  position:absolute;
+  left:0;right:0;
+  bottom:calc(11px + env(safe-area-inset-bottom));
+  text-align:center;
+  font-size:12.5px;
+  font-weight:600;
+  color:#FFF1E4;
+  letter-spacing:.02em;
+  padding:0 24px;
+  text-shadow:0 1px 3px rgba(90,60,45,.4);
+  transition:opacity .3s ease;
+}
+
+/* Kupu-kupu */
+.butterfly{
+  position:absolute;
+  z-index:5;
+  pointer-events:none;
+  width:26px;height:26px;
+  will-change:transform;
+}
+.butterfly svg{width:100%;height:100%;display:block;}
+.bw{transform-box:fill-box;transform-origin:100% 50%;animation:flap .34s ease-in-out infinite alternate;}
+.bw.r{transform-origin:0% 50%;}
+@keyframes flap{from{transform:scaleX(1);}to{transform:scaleX(.32);}}
+
+/* Efek partikel (tetes air, kelopak) */
+#fx{position:absolute;top:0;left:0;right:0;bottom:0;z-index:6;pointer-events:none;overflow:hidden;}
+.drop{
+  position:absolute;
+  width:7px;height:9px;
+  background:#8FC3DC;
+  border-radius:50% 50% 50% 50%/60% 60% 42% 42%;
+  transform:rotate(180deg);
+  opacity:.92;
+  will-change:transform,opacity;
+}
+.petal-fall{
+  position:absolute;
+  width:11px;height:14px;
+  border-radius:60% 40% 55% 45%;
+  will-change:transform,opacity;
+}
+
+/* ============================================================
+   3. MODAL KENANGAN
+   ============================================================ */
+#modal{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px 18px calc(22px + env(safe-area-inset-bottom));
+}
+.modal-veil{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background:rgba(74,52,56,.52);
+  backdrop-filter:blur(5px);
+  animation:fadeIn .3s ease both;
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+.card{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:352px;
+  max-height:100%;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  background:var(--cream);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-lift);
+  padding:14px 14px 24px;
+  animation:cardIn .48s cubic-bezier(.2,1.1,.35,1) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(.94);}to{opacity:1;transform:none;}}
+
+.card-photo{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/5;
+  border-radius:15px;
+  overflow:hidden;
+  background:linear-gradient(150deg,var(--rose-light),var(--cream-warm) 55%,var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+}
+.card-photo img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  opacity:0;
+  transition:opacity .55s ease;
+}
+.card-photo img.shown{opacity:1;}
+.photo-fallback{
+  position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:#fff;
+  text-align:center;
+  padding:20px;
+}
+.photo-fallback svg{width:38px;height:38px;stroke:#fff;fill:none;stroke-width:1.6;opacity:.9;}
+.photo-fallback p{margin:0;font-size:12px;font-weight:600;letter-spacing:.03em;opacity:.95;}
+
+.card-body{padding:18px 8px 0;text-align:center;}
+.card-title{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:27px;
+  font-weight:600;
+  color:var(--rose-deep);
+  margin:0 0 12px;
+  line-height:1.2;
+}
+.card-text{
+  font-size:14.5px;
+  line-height:1.78;
+  color:var(--ink-soft);
+  margin:0 0 20px;
+  text-align:left;
+}
+.card-close{
+  min-height:46px;
+  width:100%;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--rose-mid),var(--rose-deep));
+  color:#fff;
+  font-size:14.5px;
+  font-weight:700;
+  letter-spacing:.03em;
+  transition:transform .18s ease;
+}
+.card-close:active{transform:scale(.96);}
+
+/* ============================================================
+   4. PENUTUP
+   ============================================================ */
+#page-ending{
+  background:linear-gradient(180deg,#4A3350 0%,#6B4358 48%,#8A5560 100%);
+  color:#FFF3E8;
+  align-items:center;
+  justify-content:center;
+  padding:34px 26px calc(30px + env(safe-area-inset-bottom));
+  text-align:center;
+  overflow-y:auto;
+}
+.fireflies{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;}
+.ff{
+  position:absolute;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--gold-light);
+  box-shadow:0 0 10px 3px rgba(230,198,112,.55);
+  animation:ffFloat ease-in-out infinite;
+}
+@keyframes ffFloat{
+  0%{transform:translate(0,0);opacity:0;}
+  20%{opacity:.95;}
+  50%{transform:translate(24px,-34px);opacity:.4;}
+  80%{opacity:.9;}
+  100%{transform:translate(-16px,-72px);opacity:0;}
+}
+
+.end-inner{
+  position:relative;z-index:3;
+  max-width:400px;
+  width:100%;
+  animation:riseIn 1.2s cubic-bezier(.2,.8,.25,1) both;
+}
+.end-crest{
+  width:74px;height:74px;
+  margin:0 auto 18px;
+}
+.end-crest svg{width:100%;height:100%;display:block;}
+.end-kicker{
+  font-size:10.5px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--gold-light);
+  margin:0 0 12px;
+}
+.end-title{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(31px,9.5vw,40px);
+  font-weight:600;
+  line-height:1.14;
+  margin:0 0 20px;
+  color:#FFF3E8;
+}
+.end-letter{
+  font-size:14.5px;
+  line-height:1.92;
+  color:rgba(255,243,232,.9);
+  text-align:left;
+  margin:0 0 22px;
+  padding:20px 20px;
+  border-radius:16px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(230,198,112,.2);
+}
+.end-letter p{margin:0 0 13px;}
+.end-letter p:last-child{margin-bottom:0;}
+.end-sign{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-size:22px;
+  color:var(--gold-light);
+  margin:0 0 26px;
+}
+.end-actions{display:flex;flex-direction:column;gap:11px;}
+.btn-ghost{
+  min-height:48px;
+  border-radius:999px;
+  border:1.5px solid rgba(230,198,112,.55);
+  color:var(--gold-light);
+  font-size:14.5px;
+  font-weight:700;
+  letter-spacing:.03em;
+  transition:transform .18s ease,background .2s ease;
+}
+.btn-ghost:active{transform:scale(.965);background:rgba(230,198,112,.12);}
+.btn-gold{
+  min-height:48px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:#3A2A24;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.03em;
+  box-shadow:0 10px 26px rgba(0,0,0,.24);
+  transition:transform .18s ease;
+}
+.btn-gold:active{transform:scale(.965);}
+
+/* Toast kecil */
+#toast{
+  position:absolute;
+  left:50%;
+  bottom:calc(96px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(14px);
+  z-index:30;
+  padding:11px 20px;
+  border-radius:999px;
+  background:rgba(74,52,56,.9);
+  color:#FFF3E8;
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.02em;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease;
+  max-width:84vw;
+  text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* Layar sangat pendek */
+@media (max-height:620px){
+  .plant-stage{max-height:27vh;}
+  .garden-lead h2{font-size:21px;}
+  .ground{height:60px;}
+  .land-seedwrap{width:104px;height:104px;margin-bottom:16px;}
+  .land-sub{margin-bottom:24px;}
+}
+@media (max-width:340px){
+  .plots{gap:5px;}
+  .plot-label{font-size:10px;}
+  .sign-names{font-size:17px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.12s !important;}
+  .cloud,.mote,.ff{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. LANDING ============ -->
+<section class="page" id="page-landing">
+  <div class="motes" id="motes"></div>
+  <div class="land-frame">
+    <div class="land-seedwrap">
+      <div class="seed-pulse"></div>
+      <div class="seed-pulse d2"></div>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <ellipse cx="50" cy="80" rx="30" ry="8" fill="#A87C5C" opacity=".35"></ellipse>
+        <path d="M50 78 C 49 66, 51 58, 50 48" stroke="#7FA07C" stroke-width="3" stroke-linecap="round" fill="none"></path>
+        <ellipse cx="38" cy="56" rx="12" ry="6.5" fill="#7FA07C" transform="rotate(-24 38 56)"></ellipse>
+        <ellipse cx="62" cy="62" rx="10" ry="5.5" fill="#5F8262" transform="rotate(22 62 62)"></ellipse>
+        <g transform="translate(0 -6) scale(0.62) translate(31 27)">
+          <g transform="rotate(30 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(90 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(150 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(210 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(270 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(330 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(0 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <g transform="rotate(60 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <g transform="rotate(120 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <g transform="rotate(180 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <g transform="rotate(240 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <g transform="rotate(300 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <circle cx="50" cy="47" r="7.6" fill="#D4AF37"></circle>
+          <circle cx="48.4" cy="45.4" r="2.6" fill="rgba(255,255,255,.45)"></circle>
+        </g>
+      </svg>
+    </div>
+
+    <p class="land-kicker" id="land-kicker">Sebuah kebun kecil untuk</p>
+    <h1 class="land-title" id="land-title">Kebun Cinta</h1>
+    <p class="land-name" id="land-name">Zia</p>
+    <div class="land-rule"></div>
+    <p class="land-sub" id="land-sub">Tiga benih menunggu ditanam. Rawat pelan pelan, dan setiap bunga yang mekar akan membuka satu kenangan kita.</p>
+    <button class="btn-primary" id="btn-start" type="button">Mulai menanam</button>
+    <p class="land-hint" id="land-hint">Paling nyaman dibuka dengan suara menyala</p>
+  </div>
+  <p class="land-brand">Lovamoment.id</p>
+</section>
+
+<!-- ============ 2. KEBUN ============ -->
+<section class="page hidden" id="page-garden">
+  <canvas id="scene"></canvas>
+  <div class="sun"></div>
+  <div class="cloud c1">
+    <svg width="150" height="56" viewBox="0 0 150 56" aria-hidden="true">
+      <path fill="currentColor" d="M28 50 C10 50 4 38 14 30 C10 16 28 8 40 16 C48 2 74 2 82 18 C100 8 120 20 116 34 C132 34 138 50 120 50 Z"></path>
+    </svg>
+  </div>
+  <div class="cloud c2">
+    <svg width="150" height="56" viewBox="0 0 150 56" aria-hidden="true">
+      <path fill="currentColor" d="M28 50 C10 50 4 38 14 30 C10 16 28 8 40 16 C48 2 74 2 82 18 C100 8 120 20 116 34 C132 34 138 50 120 50 Z"></path>
+    </svg>
+  </div>
+
+  <div class="garden-top">
+    <div class="sign">
+      <span class="sign-label">Kebun milik</span>
+      <span class="sign-names" id="sign-names">Zia &amp; Leo</span>
+    </div>
+    <div class="top-right">
+      <button class="icon-btn" id="btn-sound" type="button" aria-label="Nyalakan atau matikan suara">
+        <svg viewBox="0 0 24 24" id="icon-sound" aria-hidden="true">
+          <path d="M11 5 L6 9 H3 v6 h3 l5 4 Z"></path>
+          <path d="M15.5 8.5 a5 5 0 0 1 0 7"></path>
+          <path d="M18.5 6 a9 9 0 0 1 0 12"></path>
+        </svg>
+      </button>
+      <div class="progress-chip">
+        <span id="progress-text">0 dari 3 mekar</span>
+        <span class="progress-dots" id="progress-dots"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="garden-lead">
+    <h2 id="garden-title">Rawat kebun kita</h2>
+  </div>
+
+  <div class="plots-scroll">
+    <div class="plots" id="plots"></div>
+  </div>
+
+  <div class="ground">
+    <p class="ground-note" id="ground-note">Ketuk tanah untuk menanam benih pertama</p>
+  </div>
+
+  <div id="fx"></div>
+</section>
+
+<!-- ============ 3. MODAL ============ -->
+<div id="modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="card-title">
+  <div class="modal-veil" id="modal-veil"></div>
+  <div class="card">
+    <div class="card-photo">
+      <img id="card-img" alt="">
+      <div class="photo-fallback hidden" id="photo-fallback">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+          <circle cx="8.5" cy="10" r="1.6"></circle>
+          <path d="M21 16 l-5-5 -4 4 -2-2 -7 7"></path>
+        </svg>
+        <p id="fallback-text">Foto kenangan menyusul di sini</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title" id="card-title">Judul kenangan</h3>
+      <p class="card-text" id="card-text">Isi kenangan.</p>
+      <button class="card-close" id="btn-card-close" type="button">Kembali ke kebun</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 4. PENUTUP ============ -->
+<section class="page hidden" id="page-ending">
+  <div class="fireflies" id="fireflies"></div>
+  <div class="end-inner">
+    <div class="end-crest">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#E6C670" stroke-width="1.1" opacity=".55"></circle>
+        <circle cx="50" cy="50" r="39" fill="none" stroke="#E6C670" stroke-width=".6" opacity=".35"></circle>
+        <g transform="translate(0 3)">
+          <g transform="rotate(30 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(90 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(150 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(210 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(270 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(330 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#C97B84"></path></g>
+          <g transform="rotate(0 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <g transform="rotate(60 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <g transform="rotate(120 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <g transform="rotate(180 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <g transform="rotate(240 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <g transform="rotate(300 50 47)"><path d="M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z" fill="#E8B4B8"></path></g>
+          <circle cx="50" cy="47" r="7.6" fill="#D4AF37"></circle>
+          <circle cx="48.4" cy="45.4" r="2.6" fill="rgba(255,255,255,.45)"></circle>
+        </g>
+      </svg>
+    </div>
+    <p class="end-kicker" id="end-kicker">Kebun kita</p>
+    <h2 class="end-title" id="end-title">Semuanya mekar</h2>
+    <div class="end-letter" id="end-letter"></div>
+    <p class="end-sign" id="end-sign">Leo</p>
+    <div class="end-actions">
+      <button class="btn-gold" id="btn-back-garden" type="button">Lihat kebun sekali lagi</button>
+      <button class="btn-ghost" id="btn-replay" type="button">Tanam ulang dari awal</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ==========================================================
+     CONFIG
+     Semua yang perlu diubah per pesanan ada di sini.
+     ========================================================== */
+  var CONFIG = {
+
+    /* --- Nama --- */
+    recipientName: 'Zia',
+    senderName: 'Leo',
+
+    /* --- Halaman awal --- */
+    landing: {
+      kicker: 'Sebuah kebun kecil untuk',
+      title: 'Kebun Cinta',
+      subtitle: 'Tiga benih menunggu ditanam. Rawat pelan pelan, dan setiap bunga yang mekar akan membuka satu kenangan kita.',
+      buttonText: 'Mulai menanam',
+      hint: 'Paling nyaman dibuka dengan suara menyala'
+    },
+
+    /* --- Halaman kebun --- */
+    garden: {
+      title: 'Rawat kebun kita',
+      signLabel: 'Kebun milik'
+    },
+
+    /* --- Tiga petak. Urutan sesuai tampilan kiri ke kanan. --- */
+    /* imageIndex 1 memakai image1.jpg, 2 memakai image2.jpg, dan seterusnya. */
+    plants: [
+      {
+        petalColor: '#E8B4B8',
+        petalColorDeep: '#C97B84',
+        coreColor: '#D4AF37',
+        imageIndex: 1,
+        memoryTitle: 'Hari kita bertemu',
+        memoryText: 'Aku masih ingat kamu datang telat lima belas menit dan minta maaf tiga kali. Waktu itu aku belum tahu kalau obrolan sore itu akan jadi awal dari semuanya. Kalau boleh memilih ulang, aku tetap akan menunggu di kursi yang sama.'
+      },
+      {
+        petalColor: '#F0C7C0',
+        petalColorDeep: '#C97B84',
+        coreColor: '#E6C670',
+        imageIndex: 2,
+        memoryTitle: 'Hal kecil tiap hari',
+        memoryText: 'Bukan momen besar yang paling aku simpan, tapi kebiasaan kecilnya. Kamu yang selalu ingat pesananku, kamu yang mengirim foto langit tiap kali warnanya bagus. Hal hal kecil itu yang diam diam menumbuhkan semuanya.'
+      },
+      {
+        petalColor: '#E9B8C6',
+        petalColorDeep: '#B24C63',
+        coreColor: '#D4AF37',
+        imageIndex: 3,
+        memoryTitle: 'Yang masih akan tumbuh',
+        memoryText: 'Masih banyak yang belum kita jalani bareng. Tempat yang belum kita datangi, rencana yang masih kita simpan pelan pelan. Aku cuma mau bilang, aku ingin merawat semua itu bersama kamu.'
+      }
+    ],
+
+    /* --- Teks kondisi petak --- */
+    labels: {
+      plotWord: 'Petak',
+      stateEmpty: 'Tanah kosong',
+      hintEmpty: 'Ketuk untuk menanam',
+      stateSeed: 'Benih tertanam',
+      hintWater: 'Ketuk untuk menyiram',
+      stateSprout: 'Mulai bertunas',
+      stateBud: 'Kuncup muncul',
+      stateBloom: 'Sudah mekar',
+      hintOpen: 'Ketuk untuk membuka',
+      stateOpened: 'Kenangan terbuka',
+      hintReopen: 'Ketuk untuk baca lagi'
+    },
+
+    /* --- Petunjuk di garis tanah, berubah mengikuti keadaan --- */
+    groundNotes: {
+      start: 'Ketuk tanah untuk menanam benih pertama',
+      watering: 'Siram terus sampai tetesnya penuh',
+      firstBloom: 'Satu bunga sudah mekar. Ketuk bunganya',
+      keepGoing: 'Masih ada petak yang menunggu disiram',
+      allBloom: 'Semua bunga mekar. Buka kenangan yang tersisa',
+      done: 'Kebun kita sudah lengkap'
+    },
+
+    /* --- Halaman penutup --- */
+    ending: {
+      kicker: 'Kebun kita',
+      title: 'Semuanya mekar',
+      /* Tiap item jadi satu paragraf */
+      letter: [
+        'Terima kasih sudah menyiram sampai habis. Kebun ini cuma tiga bunga, tapi cara kamu merawatnya sampai selesai bikin aku senyum sendiri.',
+        'Hubungan kita kurang lebih begitu. Tidak langsung mekar, harus disiram terus, kadang harus sabar nunggu. Tapi hasilnya selalu sepadan.',
+        'Selamat hari jadi kita. Ayo tanam lebih banyak lagi tahun ini.'
+      ],
+      buttonBack: 'Lihat kebun sekali lagi',
+      buttonReplay: 'Tanam ulang dari awal'
+    },
+
+    /* --- Teks lain --- */
+    misc: {
+      cardClose: 'Kembali ke kebun',
+      photoMissing: 'Foto kenangan menyusul di sini',
+      toastMuted: 'Suara dimatikan',
+      toastUnmuted: 'Suara dinyalakan'
+    },
+
+    /* --- Suara. Tidak ada file mp3, semua dibuat lewat Web Audio API. --- */
+    audio: {
+      enabled: true,
+      masterVolume: 0.55,
+      ambientOn: true,
+      birdsOn: true
+    },
+
+    /* --- Jumlah siraman untuk satu tanaman. Ubah kalau mau lebih panjang. --- */
+    waterSteps: 3
+  };
+
+  /* __LOVAMOMENT_ORDER_FIELDS__ */
+
+  /* ==========================================================
+     ASSET BASE
+     Diganti otomatis saat dikirim lewat platform.
+     Kalau file dibuka langsung dari folder, nilainya jadi kosong.
+     ========================================================== */
+  var ASSET_BASE = '__LOVAMOMENT_ASSET_BASE__';
+  if (ASSET_BASE.indexOf('LOVAMOMENT_ASSET_BASE') !== -1) { ASSET_BASE = ''; }
+
+  /* ==========================================================
+     UTIL
+     ========================================================== */
+  function byId(id){ return document.getElementById(id); }
+  function on(el, ev, fn){ if(el){ el.addEventListener(ev, fn, false); } }
+  function rand(min, max){ return Math.random() * (max - min) + min; }
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+
+  /* Menampilkan atau menyembunyikan satu halaman .page.
+     style.display dipaksa langsung lewat JS, tidak hanya lewat class,
+     supaya tetap benar walau ada browser yang menangani CSS berbeda. */
+  function showPage(el){
+    if (!el) { return; }
+    el.classList.remove('hidden');
+    el.style.display = 'flex';
+  }
+  function hidePage(el){
+    if (!el) { return; }
+    el.classList.add('hidden');
+    el.style.display = 'none';
+  }
+
+  var reduceMotion = false;
+  if (window.matchMedia) {
+    reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /* ==========================================================
+     AUDIO ENGINE
+     Semua bunyi disintesis. Wajib dipicu dari sentuhan pengguna.
+     ========================================================== */
+  var Sound = (function(){
+    var ctx = null;
+    var master = null;
+    var ambientGain = null;
+    var noiseBuf = null;
+    var started = false;
+    var muted = false;
+    var birdTimer = null;
+
+    function ready(){
+      return ctx !== null && !muted && CONFIG.audio.enabled;
+    }
+
+    function makeNoise(){
+      var len = Math.floor(ctx.sampleRate * 1.2);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var data = buf.getChannelData(0);
+      var i;
+      for (i = 0; i < len; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      return buf;
+    }
+
+    function start(){
+      if (started) { return; }
+      if (!CONFIG.audio.enabled) { return; }
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { return; }
+      try {
+        ctx = new AC();
+      } catch (e) {
+        return;
+      }
+      master = ctx.createGain();
+      master.gain.value = CONFIG.audio.masterVolume;
+      master.connect(ctx.destination);
+      noiseBuf = makeNoise();
+      started = true;
+      if (ctx.state === 'suspended') { ctx.resume(); }
+      if (CONFIG.audio.ambientOn) { startAmbient(); }
+      if (CONFIG.audio.birdsOn) { scheduleBird(); }
+    }
+
+    function resume(){
+      if (ctx && ctx.state === 'suspended') { ctx.resume(); }
+    }
+
+    /* Bantalan angin lembut sebagai latar */
+    function startAmbient(){
+      ambientGain = ctx.createGain();
+      ambientGain.gain.value = 0.0;
+      ambientGain.connect(master);
+      ambientGain.gain.setTargetAtTime(0.075, ctx.currentTime, 3.5);
+
+      var filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 620;
+      filter.Q.value = 0.6;
+      filter.connect(ambientGain);
+
+      var freqs = [110, 164.81, 220];
+      var i;
+      for (i = 0; i < freqs.length; i++) {
+        var osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = freqs[i];
+        osc.detune.value = (i - 1) * 6;
+        var g = ctx.createGain();
+        g.gain.value = 0.34 / freqs.length;
+        osc.connect(g);
+        g.connect(filter);
+        osc.start();
+
+        /* Getar pelan biar tidak terasa datar */
+        var lfo = ctx.createOscillator();
+        lfo.type = 'sine';
+        lfo.frequency.value = 0.06 + i * 0.021;
+        var lfoGain = ctx.createGain();
+        lfoGain.gain.value = 0.14 / freqs.length;
+        lfo.connect(lfoGain);
+        lfoGain.connect(g.gain);
+        lfo.start();
+      }
+
+      /* Desir daun tertiup angin */
+      var wind = ctx.createBufferSource();
+      wind.buffer = noiseBuf;
+      wind.loop = true;
+      var windFilter = ctx.createBiquadFilter();
+      windFilter.type = 'bandpass';
+      windFilter.frequency.value = 900;
+      windFilter.Q.value = 0.55;
+      var windGain = ctx.createGain();
+      windGain.gain.value = 0.018;
+      wind.connect(windFilter);
+      windFilter.connect(windGain);
+      windGain.connect(ambientGain);
+      wind.start();
+
+      var windLfo = ctx.createOscillator();
+      windLfo.type = 'sine';
+      windLfo.frequency.value = 0.045;
+      var windLfoGain = ctx.createGain();
+      windLfoGain.gain.value = 0.013;
+      windLfo.connect(windLfoGain);
+      windLfoGain.connect(windGain.gain);
+      windLfo.start();
+    }
+
+    /* Nada dasar serbaguna */
+    function tone(opt){
+      if (!ready()) { return; }
+      var t = ctx.currentTime + (opt.delay || 0);
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.type = opt.type || 'sine';
+      osc.frequency.setValueAtTime(opt.from, t);
+      if (opt.to && opt.to !== opt.from) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(opt.to, 1), t + opt.dur);
+      }
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(opt.vol, t + (opt.attack || 0.012));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + opt.dur);
+      osc.connect(g);
+      g.connect(master);
+      osc.start(t);
+      osc.stop(t + opt.dur + 0.06);
+    }
+
+    function noiseBurst(opt){
+      if (!ready()) { return; }
+      var t = ctx.currentTime + (opt.delay || 0);
+      var src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      var f = ctx.createBiquadFilter();
+      f.type = opt.filterType || 'bandpass';
+      f.frequency.setValueAtTime(opt.freqFrom, t);
+      if (opt.freqTo) {
+        f.frequency.exponentialRampToValueAtTime(Math.max(opt.freqTo, 20), t + opt.dur);
+      }
+      f.Q.value = opt.q || 1.1;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(opt.vol, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + opt.dur);
+      src.connect(f);
+      f.connect(g);
+      g.connect(master);
+      src.start(t);
+      src.stop(t + opt.dur + 0.06);
+    }
+
+    /* --- Bunyi bunyi --- */
+
+    /* Ketuk halus untuk tombol */
+    function tap(){
+      tone({ type:'sine', from:640, to:420, dur:0.09, vol:0.10 });
+    }
+
+    /* Benih jatuh ke tanah */
+    function seed(){
+      tone({ type:'sine', from:210, to:64, dur:0.24, vol:0.24 });
+      noiseBurst({ freqFrom:520, freqTo:180, dur:0.20, vol:0.10, q:0.8, delay:0.01 });
+    }
+
+    /* Tetes air */
+    function water(step){
+      var base = 880 + (step || 0) * 90;
+      tone({ type:'sine', from:base, to:base * 0.28, dur:0.16, vol:0.20 });
+      noiseBurst({ freqFrom:2600, freqTo:900, dur:0.14, vol:0.055, q:1.4 });
+      tone({ type:'sine', from:base * 0.9, to:base * 0.3, dur:0.14, vol:0.10, delay:0.11 });
+    }
+
+    /* Tanaman naik satu tingkat */
+    function grow(step){
+      var scale = [329.63, 392.00, 440.00, 523.25, 587.33];
+      var i0 = Math.min(step || 0, 2);
+      var i;
+      for (i = 0; i < 3; i++) {
+        var n = scale[Math.min(i0 + i, scale.length - 1)];
+        tone({ type:'triangle', from:n, to:n, dur:0.30, vol:0.10, delay:i * 0.075, attack:0.02 });
+      }
+    }
+
+    /* Bunga mekar */
+    function bloom(){
+      var notes = [523.25, 659.25, 783.99, 1046.50];
+      var i;
+      for (i = 0; i < notes.length; i++) {
+        tone({ type:'sine', from:notes[i], to:notes[i], dur:1.5, vol:0.13, delay:i * 0.09, attack:0.03 });
+      }
+      for (i = 0; i < 5; i++) {
+        var hi = rand(1500, 2900);
+        tone({ type:'sine', from:hi, to:hi * 1.35, dur:0.32, vol:0.045, delay:0.24 + i * 0.07 });
+      }
+    }
+
+    /* Kartu kenangan dibuka */
+    function reveal(){
+      tone({ type:'sine', from:659.25, to:659.25, dur:0.7, vol:0.11, attack:0.02 });
+      tone({ type:'sine', from:987.77, to:987.77, dur:0.9, vol:0.085, delay:0.11, attack:0.02 });
+    }
+
+    /* Kartu ditutup */
+    function close(){
+      tone({ type:'sine', from:520, to:330, dur:0.22, vol:0.09 });
+    }
+
+    /* Semua selesai */
+    function finale(){
+      var notes = [392.00, 523.25, 659.25, 783.99, 1046.50, 1318.51];
+      var i;
+      for (i = 0; i < notes.length; i++) {
+        tone({ type:'sine', from:notes[i], to:notes[i], dur:2.2, vol:0.12, delay:i * 0.13, attack:0.04 });
+      }
+      for (i = 0; i < 9; i++) {
+        var hi = rand(1700, 3400);
+        tone({ type:'sine', from:hi, to:hi * 1.5, dur:0.4, vol:0.04, delay:0.7 + i * 0.1 });
+      }
+    }
+
+    /* Burung sesekali berkicau */
+    function chirp(){
+      if (!ready()) { return; }
+      var n = Math.floor(rand(2, 5));
+      var i;
+      for (i = 0; i < n; i++) {
+        var f = rand(2100, 3400);
+        tone({ type:'sine', from:f, to:f * rand(1.25, 1.7), dur:0.075, vol:0.035, delay:i * rand(0.07, 0.14), attack:0.006 });
+      }
+    }
+
+    function scheduleBird(){
+      if (birdTimer) { clearTimeout(birdTimer); }
+      birdTimer = setTimeout(function(){
+        chirp();
+        scheduleBird();
+      }, rand(7000, 17000));
+    }
+
+    function toggleMute(){
+      muted = !muted;
+      if (master) {
+        master.gain.setTargetAtTime(muted ? 0.0001 : CONFIG.audio.masterVolume, ctx.currentTime, 0.12);
+      }
+      return muted;
+    }
+
+    function isMuted(){ return muted; }
+
+    return {
+      start: start,
+      resume: resume,
+      tap: tap,
+      seed: seed,
+      water: water,
+      grow: grow,
+      bloom: bloom,
+      reveal: reveal,
+      close: close,
+      finale: finale,
+      toggleMute: toggleMute,
+      isMuted: isMuted
+    };
+  })();
+
+  /* ==========================================================
+     SCENE
+     Latar kebun berlapis yang digambar di kanvas.
+     Ikut hidup mengikuti jumlah bunga yang sudah mekar:
+     makin banyak mekar, makin ramai kebun latarnya.
+     ========================================================== */
+  var Scene = (function(){
+
+    var cv = null, g = null;
+    var W = 0, HH = 0, DPR = 1;
+    var horizonY = 0;
+    var running = false, lastTS = 0, clock = 0;
+
+    /* 0 sampai 1, mengikuti jumlah bunga yang mekar */
+    var life = 0, lifeShown = 0;
+
+    var hills = [], trees = [], pickets = [], bushes = [];
+    var fieldFlowers = [], grassTufts = [];
+    var bees = [], birds = [], motes = [], driftPetals = [];
+
+    /* Warna latar dibuat lembut supaya petak tanaman tetap jadi fokus */
+    var PAL = {
+      hillFar:'#D5E4CA',
+      hillMid:'#BFD8B2',
+      hillNear:'#A6C998',
+      canopyA:'#8FBB8A',
+      canopyB:'#79A87A',
+      canopyC:'#6B996E',
+      trunk:'#A87C5C',
+      fence:'#FFF9F1',
+      fenceShade:'#E4D6C4',
+      bushA:'#93C08F',
+      bushB:'#7BAC7C',
+      grassA:'#9CBF95',
+      grassB:'#83AC82'
+    };
+
+    var FLOWER_COLORS = ['#E8B4B8', '#E6C670', '#FFF4EA', '#D9C2E8', '#F0C7C0'];
+
+    function rngFrom(seed){
+      var s = seed >>> 0;
+      return function(){
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    function init(){
+      cv = byId('scene');
+      if (!cv) { return false; }
+      g = cv.getContext('2d');
+      return true;
+    }
+
+    function resize(){
+      if (!cv) { return; }
+      var rect = cv.getBoundingClientRect();
+      W = Math.max(1, Math.round(rect.width));
+      HH = Math.max(1, Math.round(rect.height));
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * DPR);
+      cv.height = Math.round(HH * DPR);
+      g.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+      /* garis tanah mengikuti tinggi strip tanah yang asli */
+      var groundEl = document.querySelector('.ground');
+      var groundH = groundEl ? groundEl.getBoundingClientRect().height : 74;
+      if (!groundH || groundH < 20) { groundH = 74; }
+      horizonY = HH - groundH;
+
+      if (W > 10) { build(); }
+    }
+
+    function build(){
+      var rng = rngFrom(20260815);
+      var i;
+
+      /* --- Bukit bergelombang, tiga lapis --- */
+      hills = [
+        { y: horizonY - 118, amp: 26, freq: 0.0045, phase: 0.6, color: PAL.hillFar },
+        { y: horizonY - 78,  amp: 20, freq: 0.0062, phase: 2.1, color: PAL.hillMid },
+        { y: horizonY - 44,  amp: 14, freq: 0.0085, phase: 3.7, color: PAL.hillNear }
+      ];
+
+      /* --- Deretan pohon di kejauhan --- */
+      trees = [];
+      var treeCount = Math.max(5, Math.round(W / 95));
+      for (i = 0; i < treeCount; i++) {
+        var tr = rng();
+        trees.push({
+          x: (i + 0.5) / treeCount * W + (rng() - 0.5) * 46,
+          h: 44 + rng() * 46,
+          r: 22 + rng() * 18,
+          phase: rng() * 6.28,
+          speed: 0.35 + rng() * 0.35,
+          tone: tr,
+          lean: (rng() - 0.5) * 0.14
+        });
+      }
+
+      /* --- Pagar kayu putih --- */
+      pickets = [];
+      var gap = 26;
+      var count = Math.ceil(W / gap) + 2;
+      for (i = 0; i < count; i++) {
+        pickets.push({
+          x: i * gap - gap * 0.5,
+          h: 34 + rng() * 7,
+          w: 11
+        });
+      }
+
+      /* --- Semak di depan pagar --- */
+      bushes = [];
+      var bushCount = Math.max(4, Math.round(W / 130));
+      for (i = 0; i < bushCount; i++) {
+        var lobes = [];
+        var nl = 4 + Math.floor(rng() * 3);
+        var k;
+        for (k = 0; k < nl; k++) {
+          lobes.push({
+            dx: (k - (nl - 1) / 2) * (13 + rng() * 8),
+            dy: -rng() * 12,
+            r: 16 + rng() * 13
+          });
+        }
+        bushes.push({
+          x: (i + 0.5) / bushCount * W + (rng() - 0.5) * 70,
+          lobes: lobes,
+          phase: rng() * 6.28,
+          tone: rng()
+        });
+      }
+
+      /* --- Hamparan bunga kecil, mekar bertahap mengikuti progress --- */
+      fieldFlowers = [];
+      var ffCount = Math.max(16, Math.round(W / 14));
+      for (i = 0; i < ffCount; i++) {
+        fieldFlowers.push({
+          x: rng() * W,
+          band: rng(),
+          h: 9 + rng() * 17,
+          r: 2.6 + rng() * 2.6,
+          color: FLOWER_COLORS[Math.floor(rng() * FLOWER_COLORS.length)],
+          phase: rng() * 6.28,
+          speed: 0.7 + rng() * 0.8,
+          threshold: rng() * 0.92
+        });
+      }
+
+      /* --- Rumput tinggi sebagai bingkai bawah --- */
+      grassTufts = [];
+      var gCount = Math.max(24, Math.round(W / 9));
+      for (i = 0; i < gCount; i++) {
+        grassTufts.push({
+          x: rng() * W,
+          h: 12 + rng() * 26,
+          lean: (rng() - 0.5) * 0.7,
+          phase: rng() * 6.28,
+          speed: 0.8 + rng() * 0.9,
+          dark: rng() > 0.5
+        });
+      }
+
+      /* --- Lebah --- */
+      bees = [];
+      for (i = 0; i < 4; i++) {
+        bees.push({
+          cx: rng() * W,
+          cy: horizonY - 40 - rng() * 90,
+          rx: 40 + rng() * 80,
+          ry: 18 + rng() * 34,
+          speed: 0.25 + rng() * 0.35,
+          phase: rng() * 6.28,
+          wob: 0.8 + rng() * 1.4
+        });
+      }
+
+      /* --- Burung di langit --- */
+      birds = [];
+      for (i = 0; i < 5; i++) {
+        birds.push({
+          x: rng() * W,
+          y: 60 + rng() * (horizonY * 0.34),
+          dir: rng() > 0.5 ? 1 : -1,
+          speed: 12 + rng() * 16,
+          size: 5 + rng() * 5,
+          phase: rng() * 6.28,
+          flap: 3 + rng() * 2.4
+        });
+      }
+
+      /* --- Serbuk cahaya --- */
+      motes = [];
+      var mCount = Math.max(12, Math.round(W / 26));
+      for (i = 0; i < mCount; i++) {
+        motes.push({
+          x: rng() * W,
+          y: rng() * HH,
+          r: 1.1 + rng() * 2.4,
+          vy: 5 + rng() * 13,
+          drift: (rng() - 0.5) * 12,
+          phase: rng() * 6.28,
+          alpha: 0.16 + rng() * 0.34
+        });
+      }
+
+      /* --- Kelopak yang tertiup angin --- */
+      driftPetals = [];
+      for (i = 0; i < 10; i++) {
+        driftPetals.push(newPetal(rng, true));
+      }
+    }
+
+    function newPetal(rng, spread){
+      var r = rng || Math.random;
+      return {
+        x: spread ? r() * W : -14,
+        y: spread ? r() * horizonY : r() * horizonY * 0.6,
+        size: 4 + r() * 4,
+        vx: 14 + r() * 26,
+        vy: 5 + r() * 12,
+        spin: (r() - 0.5) * 3.4,
+        rot: r() * 6.28,
+        color: FLOWER_COLORS[Math.floor(r() * FLOWER_COLORS.length)],
+        alpha: 0.35 + r() * 0.45
+      };
+    }
+
+    /* ---------- Bagian gambar ---------- */
+
+    function drawHills(t){
+      var i, x;
+      for (i = 0; i < hills.length; i++) {
+        var h = hills[i];
+        g.beginPath();
+        g.moveTo(0, HH);
+        g.lineTo(0, h.y);
+        for (x = 0; x <= W; x += 14) {
+          var yv = h.y
+            + Math.sin(x * h.freq + h.phase) * h.amp
+            + Math.sin(x * h.freq * 2.7 + h.phase * 1.6) * h.amp * 0.3;
+          g.lineTo(x, yv);
+        }
+        g.lineTo(W, HH);
+        g.closePath();
+        g.fillStyle = h.color;
+        g.fill();
+      }
+    }
+
+    function drawTrees(t){
+      var i;
+      for (i = 0; i < trees.length; i++) {
+        var tr = trees[i];
+        var sway = Math.sin(t * tr.speed + tr.phase) * 0.035 + tr.lean;
+        var baseY = horizonY - 16;
+        g.save();
+        g.translate(tr.x, baseY);
+        g.rotate(sway);
+
+        /* batang */
+        g.fillStyle = PAL.trunk;
+        g.beginPath();
+        g.moveTo(-2.6, 0);
+        g.lineTo(-1.8, -tr.h);
+        g.lineTo(1.8, -tr.h);
+        g.lineTo(2.6, 0);
+        g.closePath();
+        g.fill();
+
+        /* tajuk berupa beberapa gumpalan */
+        var col = tr.tone < 0.33 ? PAL.canopyA : (tr.tone < 0.66 ? PAL.canopyB : PAL.canopyC);
+        g.fillStyle = col;
+        g.beginPath();
+        g.arc(0, -tr.h - tr.r * 0.5, tr.r, 0, Math.PI * 2);
+        g.fill();
+        g.beginPath();
+        g.arc(-tr.r * 0.68, -tr.h - tr.r * 0.1, tr.r * 0.68, 0, Math.PI * 2);
+        g.fill();
+        g.beginPath();
+        g.arc(tr.r * 0.66, -tr.h - tr.r * 0.16, tr.r * 0.62, 0, Math.PI * 2);
+        g.fill();
+
+        /* sisi kena cahaya */
+        g.fillStyle = 'rgba(255,255,255,.18)';
+        g.beginPath();
+        g.arc(tr.r * 0.24, -tr.h - tr.r * 0.78, tr.r * 0.46, 0, Math.PI * 2);
+        g.fill();
+
+        g.restore();
+      }
+    }
+
+    function drawFence(){
+      var i;
+      var baseY = horizonY + 4;
+      for (i = 0; i < pickets.length; i++) {
+        var p = pickets[i];
+        var topY = baseY - p.h;
+        g.fillStyle = PAL.fence;
+        g.beginPath();
+        g.moveTo(p.x, baseY);
+        g.lineTo(p.x, topY + 6);
+        g.lineTo(p.x + p.w * 0.5, topY);
+        g.lineTo(p.x + p.w, topY + 6);
+        g.lineTo(p.x + p.w, baseY);
+        g.closePath();
+        g.fill();
+        /* sisi bayangan */
+        g.fillStyle = PAL.fenceShade;
+        g.fillRect(p.x + p.w - 2.6, topY + 6, 2.6, p.h - 6);
+      }
+      /* palang mendatar */
+      g.fillStyle = PAL.fence;
+      g.fillRect(0, baseY - 26, W, 5.5);
+      g.fillRect(0, baseY - 13, W, 5.5);
+      g.fillStyle = 'rgba(196,176,152,.35)';
+      g.fillRect(0, baseY - 21, W, 1.6);
+      g.fillRect(0, baseY - 8, W, 1.6);
+    }
+
+    function drawBushes(t){
+      var i, k;
+      for (i = 0; i < bushes.length; i++) {
+        var b = bushes[i];
+        var breathe = Math.sin(t * 0.7 + b.phase) * 1.4;
+        g.fillStyle = b.tone < 0.5 ? PAL.bushA : PAL.bushB;
+        for (k = 0; k < b.lobes.length; k++) {
+          var lo = b.lobes[k];
+          g.beginPath();
+          g.arc(b.x + lo.dx, horizonY + 6 + lo.dy + breathe, lo.r, 0, Math.PI * 2);
+          g.fill();
+        }
+        /* pantulan cahaya di atas semak */
+        g.fillStyle = 'rgba(255,255,255,.16)';
+        for (k = 0; k < b.lobes.length; k++) {
+          var lo2 = b.lobes[k];
+          g.beginPath();
+          g.arc(b.x + lo2.dx - lo2.r * 0.2, horizonY + 6 + lo2.dy + breathe - lo2.r * 0.42, lo2.r * 0.42, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+    }
+
+    function drawFieldFlowers(t){
+      var i, k;
+      for (i = 0; i < fieldFlowers.length; i++) {
+        var f = fieldFlowers[i];
+        /* mekar bertahap sesuai progress pemain */
+        var open = clamp((lifeShown - f.threshold) / 0.22, 0, 1);
+        var baseY = horizonY + 10 + f.band * 16;
+        var sway = Math.sin(t * f.speed + f.phase) * 3.4;
+
+        /* tangkai selalu ada, bunga menyusul */
+        g.strokeStyle = PAL.grassB;
+        g.lineWidth = 1.4;
+        g.beginPath();
+        g.moveTo(f.x, baseY);
+        g.quadraticCurveTo(f.x + sway * 0.5, baseY - f.h * 0.6, f.x + sway, baseY - f.h);
+        g.stroke();
+
+        if (open <= 0.01) {
+          /* masih kuncup hijau */
+          g.fillStyle = PAL.grassA;
+          g.beginPath();
+          g.arc(f.x + sway, baseY - f.h, f.r * 0.55, 0, Math.PI * 2);
+          g.fill();
+          continue;
+        }
+
+        var rr = f.r * open;
+        g.fillStyle = f.color;
+        for (k = 0; k < 5; k++) {
+          var a = (k / 5) * Math.PI * 2 + t * 0.1;
+          g.beginPath();
+          g.arc(f.x + sway + Math.cos(a) * rr, baseY - f.h + Math.sin(a) * rr, rr * 0.82, 0, Math.PI * 2);
+          g.fill();
+        }
+        g.fillStyle = '#E6C670';
+        g.beginPath();
+        g.arc(f.x + sway, baseY - f.h, rr * 0.66, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+
+    function drawGrass(t){
+      var i;
+      for (i = 0; i < grassTufts.length; i++) {
+        var gt = grassTufts[i];
+        var sway = Math.sin(t * gt.speed + gt.phase) * 5 + gt.lean * 8;
+        var baseY = horizonY + 16;
+        g.strokeStyle = gt.dark ? PAL.grassB : PAL.grassA;
+        g.lineWidth = 2.2;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(gt.x, baseY);
+        g.quadraticCurveTo(gt.x + sway * 0.4, baseY - gt.h * 0.55, gt.x + sway, baseY - gt.h);
+        g.stroke();
+      }
+    }
+
+    function drawBees(t, dt){
+      /* jumlah lebah bertambah seiring kebun makin hidup */
+      var active = 1 + Math.floor(lifeShown * 3);
+      var i;
+      for (i = 0; i < Math.min(active, bees.length); i++) {
+        var b = bees[i];
+        var a = t * b.speed + b.phase;
+        var bx = b.cx + Math.cos(a) * b.rx;
+        var by = b.cy + Math.sin(a * 1.6) * b.ry + Math.sin(t * b.wob + b.phase) * 4;
+
+        /* arah hadap mengikuti gerak */
+        var nx = b.cx + Math.cos(a + 0.05) * b.rx;
+        var face = nx >= bx ? 1 : -1;
+
+        g.save();
+        g.translate(bx, by);
+        g.scale(face, 1);
+
+        /* sayap */
+        var wing = Math.abs(Math.sin(t * 26 + b.phase));
+        g.fillStyle = 'rgba(255,255,255,.62)';
+        g.beginPath();
+        g.ellipse(-1, -3.4, 3.6, 1.4 + wing * 1.8, -0.4, 0, Math.PI * 2);
+        g.fill();
+        g.beginPath();
+        g.ellipse(1.6, -3.2, 3.2, 1.2 + wing * 1.6, 0.4, 0, Math.PI * 2);
+        g.fill();
+
+        /* badan bergaris */
+        g.fillStyle = '#E6C670';
+        g.beginPath();
+        g.ellipse(0, 0, 4.6, 3.2, 0, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = '#8A6248';
+        g.fillRect(-1.2, -3.1, 1.5, 6.2);
+        g.fillRect(1.8, -2.5, 1.4, 5);
+        g.fillStyle = '#6B4A34';
+        g.beginPath();
+        g.arc(4.2, -0.4, 1.9, 0, Math.PI * 2);
+        g.fill();
+
+        g.restore();
+      }
+    }
+
+    function drawBirds(t, dt){
+      /* burung baru muncul setelah kebun mulai hidup */
+      if (lifeShown < 0.28) { return; }
+      var active = Math.min(birds.length, 2 + Math.floor(lifeShown * 3));
+      var i;
+      g.strokeStyle = 'rgba(122,96,88,.5)';
+      g.lineCap = 'round';
+      for (i = 0; i < active; i++) {
+        var b = birds[i];
+        b.x += b.dir * b.speed * dt;
+        if (b.dir > 0 && b.x > W + 30) { b.x = -30; }
+        if (b.dir < 0 && b.x < -30) { b.x = W + 30; }
+        var yy = b.y + Math.sin(t * 0.5 + b.phase) * 7;
+        var wing = Math.sin(t * b.flap + b.phase) * 0.5 + 0.5;
+        var s = b.size;
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.moveTo(b.x - s, yy + s * 0.32 * wing);
+        g.quadraticCurveTo(b.x - s * 0.34, yy - s * 0.42 * wing, b.x, yy);
+        g.quadraticCurveTo(b.x + s * 0.34, yy - s * 0.42 * wing, b.x + s, yy + s * 0.32 * wing);
+        g.stroke();
+      }
+    }
+
+    function drawMotes(t, dt){
+      var i;
+      for (i = 0; i < motes.length; i++) {
+        var m = motes[i];
+        m.y -= m.vy * dt;
+        m.x += Math.sin(t * 0.5 + m.phase) * m.drift * dt;
+        if (m.y < -8) { m.y = HH + 8; m.x = Math.random() * W; }
+        var tw = 0.6 + 0.4 * Math.sin(t * 1.8 + m.phase);
+        g.fillStyle = 'rgba(230,198,112,' + (m.alpha * tw).toFixed(3) + ')';
+        g.beginPath();
+        g.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+
+    function drawDriftPetals(t, dt){
+      /* kelopak tertiup angin, makin banyak saat kebun makin mekar */
+      var active = Math.round(lifeShown * driftPetals.length);
+      var i;
+      for (i = 0; i < active; i++) {
+        var p = driftPetals[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt + Math.sin(t * 1.4 + p.rot) * 6 * dt;
+        p.rot += p.spin * dt;
+        if (p.x > W + 20 || p.y > horizonY + 20) {
+          driftPetals[i] = newPetal(null, false);
+          continue;
+        }
+        g.save();
+        g.translate(p.x, p.y);
+        g.rotate(p.rot);
+        g.globalAlpha = p.alpha;
+        g.fillStyle = p.color;
+        g.beginPath();
+        g.ellipse(0, 0, p.size, p.size * 0.62, 0, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+        g.globalAlpha = 1;
+      }
+    }
+
+    function drawSunGlow(t){
+      /* cahaya hangat dari kanan atas, menguat seiring kebun hidup */
+      var cx = W * 0.92, cy = HH * 0.1;
+      var r = Math.max(W, HH) * (0.5 + lifeShown * 0.16);
+      var grd = g.createRadialGradient(cx, cy, 10, cx, cy, r);
+      var strength = 0.05 + lifeShown * 0.09;
+      grd.addColorStop(0, 'rgba(255,232,178,' + strength.toFixed(3) + ')');
+      grd.addColorStop(1, 'rgba(255,232,178,0)');
+      g.fillStyle = grd;
+      g.fillRect(0, 0, W, HH);
+    }
+
+    function drawHaze(){
+      /* kabut tipis di garis bukit supaya latar terasa jauh */
+      var grd = g.createLinearGradient(0, horizonY - 130, 0, horizonY + 10);
+      grd.addColorStop(0, 'rgba(255,248,240,.34)');
+      grd.addColorStop(1, 'rgba(255,248,240,0)');
+      g.fillStyle = grd;
+      g.fillRect(0, horizonY - 130, W, 150);
+    }
+
+    /* ---------- Loop ---------- */
+
+    function frame(ts){
+      if (!running) { return; }
+      if (!lastTS) { lastTS = ts; }
+      var dt = Math.min((ts - lastTS) / 1000, 0.05);
+      lastTS = ts;
+      var slow = reduceMotion ? 0.35 : 1;
+      clock += dt * slow;
+      var t = clock;
+
+      /* perubahan suasana dibuat halus, tidak melompat */
+      lifeShown += (life - lifeShown) * Math.min(1, dt * 1.1);
+
+      g.clearRect(0, 0, W, HH);
+
+      drawHills(t);
+      drawHaze();
+      drawTrees(t);
+      drawBirds(t, dt * slow);
+      drawFence();
+      drawBushes(t);
+      drawFieldFlowers(t);
+      drawGrass(t);
+      drawBees(t, dt * slow);
+      drawDriftPetals(t, dt * slow);
+      drawMotes(t, dt * slow);
+      drawSunGlow(t);
+
+      window.requestAnimationFrame(frame);
+    }
+
+    function start(){
+      if (!cv && !init()) { return; }
+      resize();
+      if (running) { return; }
+      running = true;
+      lastTS = 0;
+      window.requestAnimationFrame(frame);
+    }
+
+    function stop(){ running = false; }
+
+    function setLife(v){ life = clamp(v, 0, 1); }
+
+    /* Dipakai saat mulai ulang supaya latar kembali sepi */
+    function resetLife(){ life = 0; lifeShown = 0; }
+
+    return {
+      init: init,
+      start: start,
+      stop: stop,
+      resize: resize,
+      setLife: setLife,
+      resetLife: resetLife
+    };
+  })();
+
+  /* ==========================================================
+     GAMBAR
+     Urutan percobaan: .jpg lalu .JPG lalu .webp lalu .HEIC
+     Sebagian hosting mengembalikan status 200 dengan halaman
+     error, jadi naturalWidth ikut diperiksa.
+     ========================================================== */
+  var IMG_EXT = ['.jpg', '.JPG', '.webp', '.HEIC'];
+  var resolvedImages = {};
+  var failedImages = {};
+
+  function resolveImageUrl(index, cb){
+    if (resolvedImages[index]) { cb(resolvedImages[index]); return; }
+    if (failedImages[index]) { cb(null); return; }
+
+    var attempt = 0;
+    function tryNext(){
+      if (attempt >= IMG_EXT.length) {
+        failedImages[index] = true;
+        cb(null);
+        return;
+      }
+      var url = ASSET_BASE + 'image' + index + IMG_EXT[attempt];
+      attempt++;
+      var probe = new Image();
+      probe.addEventListener('load', function(){
+        if (probe.naturalWidth === 0 || probe.naturalHeight === 0) {
+          tryNext();
+        } else {
+          resolvedImages[index] = url;
+          cb(url);
+        }
+      }, false);
+      probe.addEventListener('error', function(){
+        tryNext();
+      }, false);
+      probe.src = url;
+    }
+    tryNext();
+  }
+
+  function preloadImages(){
+    var i;
+    for (i = 0; i < CONFIG.plants.length; i++) {
+      resolveImageUrl(CONFIG.plants[i].imageIndex, function(){});
+    }
+  }
+
+  /* ==========================================================
+     STATE
+     ========================================================== */
+  var state = [];
+  var openedCount = 0;
+  var endingShown = false;
+
+  function resetState(){
+    state = [];
+    var i;
+    for (i = 0; i < CONFIG.plants.length; i++) {
+      state.push({ stage: 0, opened: false });
+    }
+    openedCount = 0;
+    endingShown = false;
+  }
+
+  function bloomCount(){
+    var c = 0;
+    var i;
+    for (i = 0; i < state.length; i++) {
+      if (state[i].stage >= CONFIG.waterSteps + 1) { c++; }
+    }
+    return c;
+  }
+
+  function allOpened(){
+    var i;
+    for (i = 0; i < state.length; i++) {
+      if (!state[i].opened) { return false; }
+    }
+    return true;
+  }
+
+  /* ==========================================================
+     RENDER PETAK
+     ========================================================== */
+  var plotEls = [];
+  var plotsWrap = byId('plots');
+
+  /* Bentuk satu kelopak. Pangkal di titik (50,47), ujung ke atas
+     dengan lekukan kecil di puncak supaya tidak terlihat seperti elips. */
+  var PETAL_D = 'M50 47 C42.5 41.5 38 31.5 41.5 23.5 C43.5 18.8 47 17 50 20.6 ' +
+                'C53 17 56.5 18.8 58.5 23.5 C62 31.5 57.5 41.5 50 47 Z';
+
+  /* Kilau tipis di bagian atas kelopak */
+  var SHEEN_D = 'M50 41.5 C46.2 37.6 44.2 31 46.2 26 C47.4 23.1 48.9 22.2 50 23.9 ' +
+                'C51.1 22.2 52.6 23.1 53.8 26 C55.8 31 53.8 37.6 50 41.5 Z';
+
+  /* Membungkus satu kelopak dengan rotasi dan skala pada grup luar.
+     Grup memegang transform SVG, kelopak di dalamnya bebas dianimasi CSS. */
+  function petalGroup(angle, scale, cls, delay, withDetail){
+    var t = 'rotate(' + angle + ' 50 47)';
+    if (scale !== 1) {
+      t += ' translate(50 47) scale(' + scale + ') translate(-50 -47)';
+    }
+    var s = '<g transform="' + t + '">';
+    s += '<path class="p-petal' + (cls ? ' ' + cls : '') + '" d="' + PETAL_D + '" ' +
+         'style="animation-delay:' + delay.toFixed(2) + 's"></path>';
+    if (withDetail) {
+      s += '<path class="p-sheen" d="' + SHEEN_D + '" fill="#FFFFFF" ' +
+           'style="animation-delay:' + (delay + 0.12).toFixed(2) + 's"></path>';
+      s += '<path class="p-vein" d="M50 44.5 L50 22.5" stroke="var(--petal-deep)" ' +
+           'stroke-width="1" fill="none" stroke-linecap="round" ' +
+           'style="animation-delay:' + (delay + 0.12).toFixed(2) + 's"></path>';
+    }
+    s += '</g>';
+    return s;
+  }
+
+  function petalMarkup(){
+    var out = '';
+    var i;
+
+    /* Lapis belakang: enam kelopak besar warna tua, diselang di antara
+       kelopak depan supaya kuntum terlihat penuh, bukan berongga. */
+    for (i = 0; i < 6; i++) {
+      out += petalGroup(i * 60 + 30, 1.16, 'back', 0.04 * i, false);
+    }
+
+    /* Lapis depan: enam kelopak utama lengkap dengan urat dan kilau */
+    for (i = 0; i < 6; i++) {
+      out += petalGroup(i * 60, 1.0, '', 0.24 + 0.05 * i, true);
+    }
+
+    /* Lapis dalam: kelopak kecil yang masih setengah menguncup di tengah.
+       Diberi lapisan putih tipis supaya terbaca sebagai lapisan terpisah,
+       bukan menyatu dengan kelopak depan yang warnanya sama. */
+    for (i = 0; i < 5; i++) {
+      out += petalGroup(i * 72 + 18, 0.54, 'inner', 0.52 + 0.045 * i, false);
+    }
+
+    return out;
+  }
+
+  /* Benang sari yang memancar dari inti bunga */
+  function stamenMarkup(){
+    var out = '';
+    var i;
+    for (i = 0; i < 10; i++) {
+      var ang = i * 36;
+      out += '<g transform="rotate(' + ang + ' 50 47)">';
+      out += '<g class="p-stamen" style="animation-delay:' + (0.74 + 0.02 * i).toFixed(2) + 's">';
+      out += '<path d="M50 44.4 L50 38.6" stroke="rgba(255,255,255,.6)" stroke-width="1.1" ' +
+             'fill="none" stroke-linecap="round"></path>';
+      out += '<circle cx="50" cy="37.7" r="1.45" fill="#FFF3D6"></circle>';
+      out += '</g></g>';
+    }
+    return out;
+  }
+
+  /* Sepal hijau di bawah kuntum.
+     Dibuat ramping pada sumbu mendatar dan sedikit lebih panjang dari
+     kelopak lapis belakang, supaya hanya ujungnya yang menyembul. */
+  function calyxMarkup(){
+    var out = '<g class="p-calyx">';
+    var sepals = [
+      { a:156, c:'#5F8262' },
+      { a:180, c:'#7FA07C' },
+      { a:204, c:'#5F8262' }
+    ];
+    var i;
+    for (i = 0; i < sepals.length; i++) {
+      out += '<g transform="rotate(' + sepals[i].a + ' 50 47) translate(50 47) scale(0.46 1.26) translate(-50 -47)">';
+      out += '<path d="' + PETAL_D + '" fill="' + sepals[i].c + '"></path>';
+      out += '</g>';
+    }
+    out += '</g>';
+    return out;
+  }
+
+  function plantSvg(plant){
+    var s = '';
+    s += '<svg viewBox="0 0 100 150" aria-hidden="true">';
+
+    /* Gundukan tanah */
+    s += '<ellipse cx="50" cy="140" rx="28" ry="8.5" fill="#8A6248" opacity=".95"></ellipse>';
+    s += '<ellipse cx="50" cy="137" rx="22" ry="6" fill="#A87C5C" opacity=".9"></ellipse>';
+
+    /* Benih */
+    s += '<g class="p-seed">';
+    s += '<ellipse cx="50" cy="133" rx="5.4" ry="3.8" fill="#6B4A34"></ellipse>';
+    s += '<ellipse cx="48.4" cy="131.8" rx="1.7" ry="1.1" fill="#8A6248"></ellipse>';
+    s += '</g>';
+
+    /* Tanaman */
+    s += '<g class="p-plant">';
+    s += '<path class="p-stem" d="M50 138 C 47.5 112, 52.5 88, 50 58" stroke="#5F8262" stroke-width="3.4" stroke-linecap="round" fill="none"></path>';
+
+    s += '<g class="p-crown">';
+    /* Daun */
+    s += '<ellipse cx="35" cy="86" rx="13.5" ry="6.6" fill="#7FA07C" transform="rotate(-22 35 86)"></ellipse>';
+    s += '<ellipse cx="65" cy="74" rx="12" ry="6" fill="#5F8262" transform="rotate(20 65 74)"></ellipse>';
+    s += '<ellipse cx="37" cy="66" rx="9.5" ry="4.8" fill="#7FA07C" transform="rotate(-18 37 66)"></ellipse>';
+
+    /* Kuncup, berupa kelopak yang masih terbungkus rapat */
+    s += '<g class="p-bud">';
+    s += '<ellipse cx="50" cy="49.5" rx="6.6" ry="11.8" fill="var(--petal-deep)"></ellipse>';
+    s += '<path d="M50 38.5 C44.6 44.5 44.6 55 50 61.2 C52.6 55 52.6 44.5 50 38.5 Z" fill="var(--petal)" opacity=".75"></path>';
+    s += '<path d="M50 39.5 C47.2 45.5 47.2 54.5 50 60.2" stroke="rgba(255,255,255,.45)" stroke-width="1.1" fill="none" stroke-linecap="round"></path>';
+    /* daun pembungkus hijau di pangkal kuncup */
+    s += '<path d="M50 61 C45 57 43.4 51 45 46.5 C47.6 50 49 55 50 61 Z" fill="#5F8262"></path>';
+    s += '<path d="M50 61 C55 57 56.6 51 55 46.5 C52.4 50 51 55 50 61 Z" fill="#7FA07C"></path>';
+    s += '</g>';
+
+    /* Bunga mekar */
+    s += '<g class="p-flower">';
+    s += '<circle class="p-glow" cx="50" cy="47" r="26" fill="none" stroke="var(--core)" stroke-width="1.6" opacity=".6"></circle>';
+    s += calyxMarkup();
+    s += petalMarkup();
+    /* inti bunga bertekstur */
+    s += '<circle class="p-core" cx="50" cy="47" r="7.6" fill="var(--core)"></circle>';
+    s += '<circle class="p-core" cx="50" cy="47" r="7.6" fill="none" stroke="rgba(0,0,0,.10)" stroke-width="1.6"></circle>';
+    s += '<circle class="p-core" cx="48.4" cy="45.4" r="2.6" fill="rgba(255,255,255,.45)"></circle>';
+    s += stamenMarkup();
+    s += '</g>';
+
+    s += '</g>'; /* crown */
+    s += '</g>'; /* plant */
+    s += '</svg>';
+    return s;
+  }
+
+  function buildPlots(){
+    plotsWrap.innerHTML = '';
+    plotEls = [];
+    var i;
+    for (i = 0; i < CONFIG.plants.length; i++) {
+      var plant = CONFIG.plants[i];
+
+      var plot = document.createElement('div');
+      plot.className = 'plot stage-0';
+      plot.setAttribute('role', 'button');
+      plot.setAttribute('tabindex', '0');
+      plot.style.setProperty('--petal', plant.petalColor);
+      plot.style.setProperty('--petal-deep', plant.petalColorDeep);
+      plot.style.setProperty('--core', plant.coreColor);
+
+      var stage = document.createElement('div');
+      stage.className = 'plant-stage';
+      stage.innerHTML = plantSvg(plant);
+      plot.appendChild(stage);
+
+      var meter = document.createElement('div');
+      meter.className = 'water-meter';
+      var w;
+      for (w = 0; w < CONFIG.waterSteps; w++) {
+        var d = document.createElement('span');
+        d.className = 'wdrop';
+        meter.appendChild(d);
+      }
+      plot.appendChild(meter);
+
+      var label = document.createElement('div');
+      label.className = 'plot-label';
+      plot.appendChild(label);
+
+      plotsWrap.appendChild(plot);
+
+      plotEls.push({ root: plot, stageBox: stage, meter: meter, label: label });
+
+      (function(index){
+        on(plot, 'click', function(){ handlePlotTap(index); });
+        on(plot, 'keydown', function(ev){
+          if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+            ev.preventDefault();
+            handlePlotTap(index);
+          }
+        });
+      })(i);
+    }
+  }
+
+  /* ==========================================================
+     PEMBARUAN TAMPILAN
+     ========================================================== */
+  function updatePlot(i){
+    var st = state[i];
+    var el = plotEls[i];
+    var L = CONFIG.labels;
+    var bloomStage = CONFIG.waterSteps + 1;
+
+    var cls = 'plot stage-' + st.stage;
+    if (st.opened) { cls += ' is-opened is-done'; }
+    el.root.className = cls;
+
+    /* Meter air */
+    var filled = Math.max(0, st.stage - 1);
+    var drops = el.meter.children;
+    var d;
+    for (d = 0; d < drops.length; d++) {
+      if (d < filled) { drops[d].className = 'wdrop on'; }
+      else { drops[d].className = 'wdrop'; }
+    }
+    if (st.stage >= bloomStage) { el.meter.className = 'water-meter done'; }
+    else { el.meter.className = 'water-meter'; }
+
+    /* Label */
+    var main = '';
+    var sub = '';
+    if (st.stage === 0) { main = L.stateEmpty; sub = L.hintEmpty; }
+    else if (st.stage === 1) { main = L.stateSeed; sub = L.hintWater; }
+    else if (st.stage === 2) { main = L.stateSprout; sub = L.hintWater; }
+    else if (st.stage < bloomStage) { main = L.stateBud; sub = L.hintWater; }
+    else if (!st.opened) { main = L.stateBloom; sub = L.hintOpen; }
+    else { main = L.stateOpened; sub = L.hintReopen; }
+
+    el.label.innerHTML = '';
+    el.label.appendChild(document.createTextNode(main));
+    var subEl = document.createElement('span');
+    subEl.textContent = sub;
+    el.label.appendChild(subEl);
+
+    el.root.setAttribute('aria-label', L.plotWord + ' ' + (i + 1) + '. ' + main + '. ' + sub);
+  }
+
+  function updateAll(){
+    var i;
+    for (i = 0; i < state.length; i++) { updatePlot(i); }
+    updateProgress();
+    updateNudge();
+    updateGroundNote();
+    updateMood();
+  }
+
+  function updateProgress(){
+    var b = bloomCount();
+    byId('progress-text').textContent = b + ' dari ' + CONFIG.plants.length + ' mekar';
+    var dots = byId('progress-dots').children;
+    var i;
+    for (i = 0; i < dots.length; i++) {
+      dots[i].className = (i < b) ? 'pdot on' : 'pdot';
+    }
+  }
+
+  function updateMood(){
+    var g = byId('page-garden');
+    var b = bloomCount();
+    var maxMood = CONFIG.plants.length;
+    var i;
+    for (i = 0; i <= maxMood; i++) {
+      g.classList.remove('mood-' + i);
+    }
+    g.classList.add('mood-' + b);
+
+    /* latar kebun ikut hidup mengikuti progress */
+    Scene.setLife(maxMood > 0 ? (b / maxMood) : 0);
+  }
+
+  /* Denyut petunjuk hanya pada satu petak yang paling perlu disentuh */
+  function updateNudge(){
+    var target = -1;
+    var bloomStage = CONFIG.waterSteps + 1;
+    var i;
+    /* Utamakan bunga mekar yang belum dibuka */
+    for (i = 0; i < state.length; i++) {
+      if (state[i].stage >= bloomStage && !state[i].opened) { target = i; break; }
+    }
+    if (target === -1) {
+      for (i = 0; i < state.length; i++) {
+        if (state[i].stage < bloomStage) { target = i; break; }
+      }
+    }
+    for (i = 0; i < plotEls.length; i++) {
+      if (i === target && !reduceMotion) {
+        plotEls[i].root.className += ' nudge';
+      }
+    }
+  }
+
+  function updateGroundNote(){
+    var N = CONFIG.groundNotes;
+    var bloomStage = CONFIG.waterSteps + 1;
+    var b = bloomCount();
+    var anyPlanted = false;
+    var anyUnopened = false;
+    var i;
+    for (i = 0; i < state.length; i++) {
+      if (state[i].stage > 0) { anyPlanted = true; }
+      if (state[i].stage >= bloomStage && !state[i].opened) { anyUnopened = true; }
+    }
+
+    var text;
+    if (allOpened()) { text = N.done; }
+    else if (b === CONFIG.plants.length) { text = N.allBloom; }
+    else if (anyUnopened) { text = N.firstBloom; }
+    else if (anyPlanted) { text = b > 0 ? N.keepGoing : N.watering; }
+    else { text = N.start; }
+
+    var note = byId('ground-note');
+    if (note.textContent !== text) {
+      note.style.opacity = '0';
+      setTimeout(function(){
+        note.textContent = text;
+        note.style.opacity = '1';
+      }, 220);
+    }
+  }
+
+  /* ==========================================================
+     INTERAKSI PETAK
+     ========================================================== */
+  var busy = false;
+
+  function handlePlotTap(i){
+    if (busy) { return; }
+    Sound.resume();
+    var st = state[i];
+    var bloomStage = CONFIG.waterSteps + 1;
+
+    if (st.stage === 0) {
+      st.stage = 1;
+      Sound.seed();
+      updateAll();
+      return;
+    }
+
+    if (st.stage < bloomStage) {
+      busy = true;
+      var stepIndex = st.stage - 1;
+      st.stage++;
+      Sound.water(stepIndex);
+      spawnDrops(i);
+      updateAll();
+
+      if (st.stage >= bloomStage) {
+        setTimeout(function(){
+          Sound.bloom();
+          spawnPetals(i);
+          spawnButterfly(i);
+          busy = false;
+        }, 520);
+      } else {
+        setTimeout(function(){
+          Sound.grow(stepIndex);
+          busy = false;
+        }, 260);
+      }
+      return;
+    }
+
+    openMemory(i);
+  }
+
+  /* ==========================================================
+     EFEK
+     ========================================================== */
+  var fxLayer = byId('fx');
+
+  function plotCenter(i){
+    var box = plotEls[i].stageBox.getBoundingClientRect();
+    var host = fxLayer.getBoundingClientRect();
+    return {
+      x: box.left - host.left + box.width / 2,
+      y: box.top - host.top,
+      w: box.width,
+      h: box.height
+    };
+  }
+
+  function spawnDrops(i){
+    if (reduceMotion) { return; }
+    var c = plotCenter(i);
+    var n = 9;
+    var k;
+    for (k = 0; k < n; k++) {
+      (function(k){
+        setTimeout(function(){
+          var d = document.createElement('div');
+          d.className = 'drop';
+          var startX = c.x + rand(-c.w * 0.28, c.w * 0.28);
+          d.style.left = startX + 'px';
+          d.style.top = (c.y - 24) + 'px';
+          fxLayer.appendChild(d);
+          var fall = c.h * 0.86 + rand(-10, 10);
+          var anim = d.animate(
+            [
+              { transform:'rotate(180deg) translateY(0) scale(1)', opacity:0.95 },
+              { transform:'rotate(180deg) translateY(' + (-fall) + 'px) scale(.55)', opacity:0 }
+            ],
+            { duration: 620 + rand(-90, 140), easing:'cubic-bezier(.4,0,.9,.4)' }
+          );
+          anim.onfinish = function(){ if (d.parentNode) { d.parentNode.removeChild(d); } };
+        }, k * 42);
+      })(k);
+    }
+  }
+
+  function spawnPetals(i){
+    if (reduceMotion) { return; }
+    var c = plotCenter(i);
+    var plant = CONFIG.plants[i];
+    var colors = [plant.petalColor, plant.petalColorDeep, '#E6C670'];
+    var n = 16;
+    var k;
+    for (k = 0; k < n; k++) {
+      (function(k){
+        setTimeout(function(){
+          var p = document.createElement('div');
+          p.className = 'petal-fall';
+          p.style.background = colors[k % colors.length];
+          p.style.left = (c.x + rand(-16, 16)) + 'px';
+          p.style.top = (c.y + c.h * 0.18) + 'px';
+          fxLayer.appendChild(p);
+          var dx = rand(-70, 70);
+          var dy = rand(70, 150);
+          var rot = rand(180, 620);
+          var anim = p.animate(
+            [
+              { transform:'translate(0,0) rotate(0deg)', opacity:1 },
+              { transform:'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)', opacity:0 }
+            ],
+            { duration: 1500 + rand(-250, 600), easing:'cubic-bezier(.25,.5,.4,1)' }
+          );
+          anim.onfinish = function(){ if (p.parentNode) { p.parentNode.removeChild(p); } };
+        }, k * 46);
+      })(k);
+    }
+  }
+
+  function butterflySvg(color){
+    var s = '';
+    s += '<svg viewBox="0 0 32 26" aria-hidden="true">';
+    s += '<ellipse class="bw" cx="10" cy="13" rx="9" ry="10" fill="' + color + '" opacity=".92"></ellipse>';
+    s += '<ellipse class="bw r" cx="22" cy="13" rx="9" ry="10" fill="' + color + '" opacity=".92"></ellipse>';
+    s += '<rect x="15" y="6" width="2" height="15" rx="1" fill="#7B6167"></rect>';
+    s += '</svg>';
+    return s;
+  }
+
+  function spawnButterfly(i){
+    if (reduceMotion) { return; }
+    var c = plotCenter(i);
+    var plant = CONFIG.plants[i];
+    var b = document.createElement('div');
+    b.className = 'butterfly';
+    b.innerHTML = butterflySvg(plant.petalColor);
+    b.style.left = (c.x - 13) + 'px';
+    b.style.top = (c.y + c.h * 0.2) + 'px';
+    fxLayer.appendChild(b);
+
+    var frames = [];
+    var k;
+    var px = 0;
+    var py = 0;
+    for (k = 0; k <= 6; k++) {
+      px += rand(-46, 46);
+      py -= rand(14, 42);
+      frames.push({ transform:'translate(' + px + 'px,' + py + 'px)', offset: k / 6, opacity: k === 6 ? 0 : 1 });
+    }
+    frames[0] = { transform:'translate(0,0) scale(.5)', offset:0, opacity:0 };
+    frames[1].opacity = 1;
+
+    var anim = b.animate(frames, { duration: 8200, easing:'ease-in-out' });
+    anim.onfinish = function(){ if (b.parentNode) { b.parentNode.removeChild(b); } };
+  }
+
+  /* ==========================================================
+     MODAL KENANGAN
+     ========================================================== */
+  var modal = byId('modal');
+  var cardImg = byId('card-img');
+  var photoFallback = byId('photo-fallback');
+  var lastFocus = null;
+
+  function openMemory(i){
+    var plant = CONFIG.plants[i];
+    var st = state[i];
+
+    lastFocus = plotEls[i].root;
+    Sound.reveal();
+
+    byId('card-title').textContent = plant.memoryTitle;
+    byId('card-text').textContent = plant.memoryText;
+
+    cardImg.className = '';
+    cardImg.removeAttribute('src');
+    cardImg.alt = plant.memoryTitle;
+    photoFallback.className = 'photo-fallback hidden';
+
+    resolveImageUrl(plant.imageIndex, function(url){
+      if (url) {
+        cardImg.src = url;
+        cardImg.className = 'shown';
+        photoFallback.className = 'photo-fallback hidden';
+      } else {
+        cardImg.className = '';
+        photoFallback.className = 'photo-fallback';
+      }
+    });
+
+    showPage(modal);
+    byId('btn-card-close').focus();
+
+    if (!st.opened) {
+      st.opened = true;
+      openedCount++;
+    }
+    updateAll();
+  }
+
+  function closeMemory(){
+    Sound.close();
+    hidePage(modal);
+    if (lastFocus) { lastFocus.focus(); }
+    updateAll();
+
+    if (!endingShown && allOpened()) {
+      endingShown = true;
+      setTimeout(showEnding, 900);
+    }
+  }
+
+  /* ==========================================================
+     PENUTUP
+     ========================================================== */
+  function buildFireflies(){
+    var wrap = byId('fireflies');
+    wrap.innerHTML = '';
+    if (reduceMotion) { return; }
+    var i;
+    for (i = 0; i < 22; i++) {
+      var f = document.createElement('span');
+      f.className = 'ff';
+      f.style.left = rand(2, 96) + '%';
+      f.style.top = rand(12, 96) + '%';
+      f.style.animationDuration = rand(6, 13) + 's';
+      f.style.animationDelay = rand(0, 8) + 's';
+      var sc = rand(0.6, 1.5);
+      f.style.width = (5 * sc) + 'px';
+      f.style.height = (5 * sc) + 'px';
+      wrap.appendChild(f);
+    }
+  }
+
+  function showEnding(){
+    buildFireflies();
+    Sound.finale();
+    Scene.stop();
+    hidePage(byId('page-garden'));
+    showPage(byId('page-ending'));
+    byId('page-ending').scrollTop = 0;
+  }
+
+  function backToGarden(){
+    Sound.tap();
+    hidePage(byId('page-ending'));
+    showPage(byId('page-garden'));
+    Scene.start();
+    updateMood();
+  }
+
+  function replay(){
+    Sound.tap();
+    resetState();
+    buildPlots();
+    hidePage(byId('page-ending'));
+    showPage(byId('page-garden'));
+    Scene.resetLife();
+    Scene.start();
+    updateAll();
+  }
+
+  /* ==========================================================
+     TOAST
+     ========================================================== */
+  var toastTimer = null;
+  function toast(msg){
+    var t = byId('toast');
+    t.textContent = msg;
+    t.className = 'show';
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function(){ t.className = ''; }, 1800);
+  }
+
+  /* ==========================================================
+     TERAPKAN CONFIG KE TEKS
+     ========================================================== */
+  function applyConfigText(){
+    byId('land-kicker').textContent = CONFIG.landing.kicker;
+    byId('land-title').textContent = CONFIG.landing.title;
+    byId('land-name').textContent = CONFIG.recipientName;
+    byId('land-sub').textContent = CONFIG.landing.subtitle;
+    byId('btn-start').textContent = CONFIG.landing.buttonText;
+    byId('land-hint').textContent = CONFIG.landing.hint;
+    document.title = CONFIG.landing.title + ' untuk ' + CONFIG.recipientName;
+
+    byId('sign-names').textContent = CONFIG.recipientName + ' & ' + CONFIG.senderName;
+    byId('garden-title').textContent = CONFIG.garden.title;
+    var signLabel = document.querySelector('.sign-label');
+    if (signLabel) { signLabel.textContent = CONFIG.garden.signLabel; }
+
+    byId('btn-card-close').textContent = CONFIG.misc.cardClose;
+    byId('fallback-text').textContent = CONFIG.misc.photoMissing;
+
+    byId('end-kicker').textContent = CONFIG.ending.kicker;
+    byId('end-title').textContent = CONFIG.ending.title;
+    byId('end-sign').textContent = CONFIG.senderName;
+    byId('btn-back-garden').textContent = CONFIG.ending.buttonBack;
+    byId('btn-replay').textContent = CONFIG.ending.buttonReplay;
+
+    var letter = byId('end-letter');
+    letter.innerHTML = '';
+    var i;
+    for (i = 0; i < CONFIG.ending.letter.length; i++) {
+      var p = document.createElement('p');
+      p.textContent = CONFIG.ending.letter[i];
+      letter.appendChild(p);
+    }
+
+    /* Titik kemajuan */
+    var dots = byId('progress-dots');
+    dots.innerHTML = '';
+    for (i = 0; i < CONFIG.plants.length; i++) {
+      var d = document.createElement('span');
+      d.className = 'pdot';
+      dots.appendChild(d);
+    }
+  }
+
+  /* ==========================================================
+     SERBUK CAHAYA DI LANDING
+     ========================================================== */
+  function buildMotes(){
+    if (reduceMotion) { return; }
+    var wrap = byId('motes');
+    var i;
+    for (i = 0; i < 16; i++) {
+      var m = document.createElement('span');
+      m.className = 'mote';
+      m.style.left = rand(2, 97) + '%';
+      m.style.bottom = rand(-12, 20) + '%';
+      m.style.animationDuration = rand(13, 26) + 's';
+      m.style.animationDelay = rand(0, 14) + 's';
+      var sc = rand(0.5, 1.6);
+      m.style.width = (5 * sc) + 'px';
+      m.style.height = (5 * sc) + 'px';
+      m.style.opacity = '0';
+      wrap.appendChild(m);
+    }
+  }
+
+  /* ==========================================================
+     IKON SUARA
+     ========================================================== */
+  function renderSoundIcon(muted){
+    var svg = byId('icon-sound');
+    var s = '';
+    s += '<path d="M11 5 L6 9 H3 v6 h3 l5 4 Z"></path>';
+    if (muted) {
+      s += '<path d="M16 9.5 l5 5"></path>';
+      s += '<path d="M21 9.5 l-5 5"></path>';
+    } else {
+      s += '<path d="M15.5 8.5 a5 5 0 0 1 0 7"></path>';
+      s += '<path d="M18.5 6 a9 9 0 0 1 0 12"></path>';
+    }
+    svg.innerHTML = s;
+  }
+
+  /* ==========================================================
+     MULAI
+     ========================================================== */
+  function startGarden(){
+    /* Suara hanya boleh dimulai dari sentuhan pengguna */
+    Sound.start();
+    Sound.tap();
+    preloadImages();
+
+    hidePage(byId('page-landing'));
+    showPage(byId('page-garden'));
+    Scene.start();
+    updateAll();
+  }
+
+  function init(){
+    applyConfigText();
+    buildMotes();
+    resetState();
+    buildPlots();
+
+    /* Tegaskan halaman mana yang tampil di awal, jangan andalkan
+       class bawaan HTML saja, supaya tidak ada dua halaman
+       kelihatan bersamaan di browser manapun. */
+    showPage(byId('page-landing'));
+    hidePage(byId('page-garden'));
+    hidePage(byId('page-ending'));
+    hidePage(byId('modal'));
+
+    updateAll();
+    renderSoundIcon(false);
+    Scene.init();
+
+    on(byId('btn-start'), 'click', startGarden);
+    on(byId('btn-card-close'), 'click', closeMemory);
+    on(byId('modal-veil'), 'click', closeMemory);
+    on(byId('btn-back-garden'), 'click', backToGarden);
+    on(byId('btn-replay'), 'click', replay);
+
+    on(byId('btn-sound'), 'click', function(){
+      Sound.start();
+      Sound.resume();
+      var m = Sound.toggleMute();
+      renderSoundIcon(m);
+      toast(m ? CONFIG.misc.toastMuted : CONFIG.misc.toastUnmuted);
+    });
+
+    on(document, 'keydown', function(ev){
+      if (ev.key === 'Escape' && modal.className.indexOf('hidden') === -1) {
+        closeMemory();
+      }
+    });
+
+    on(window, 'resize', function(){ Scene.resize(); });
+    on(window, 'orientationchange', function(){
+      setTimeout(function(){ Scene.resize(); }, 260);
+    });
+
+    /* Kembalikan suara dan animasi latar saat halaman dibuka lagi */
+    on(document, 'visibilitychange', function(){
+      if (document.hidden) {
+        Scene.stop();
+      } else {
+        Sound.resume();
+        if (!byId('page-garden').classList.contains('hidden')) { Scene.start(); }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    on(document, 'DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>
